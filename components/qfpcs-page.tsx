@@ -1,5 +1,43 @@
+import type { ComponentType } from 'react'
 import Image from 'next/image'
-import { Bug, Rat, ShieldCheck, Waves, Wind } from 'lucide-react'
+import { ArrowUpRight, Bug, Mail, MapPin, MessageCircle, Phone, Rat, ShieldCheck, Waves, Wind } from 'lucide-react'
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  )
+}
+
+function YoutubeIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3v6Z" />
+    </svg>
+  )
+}
 
 const services = [
   {
@@ -46,6 +84,69 @@ const whatsappLink =
   'https://wa.me/919848014725?text=' +
   encodeURIComponent('Hello QFPCS, I would like to enquire about pest control services.')
 
+type OfficialLink = {
+  href: string
+  label: string
+  subtitle: string
+  Icon: ComponentType<{ className?: string }>
+  external?: boolean
+  tone: 'brand' | 'blue' | 'default'
+  accent?: 'brand' | 'blue'
+}
+
+const officialLinks: OfficialLink[] = [
+  {
+    href: whatsappLink,
+    label: 'WhatsApp ద్వారా సంప్రదించండి',
+    subtitle: 'Enquire on WhatsApp',
+    Icon: MessageCircle,
+    external: true,
+    tone: 'brand',
+  },
+  {
+    href: 'tel:+919848014725',
+    label: 'ఫోన్ చేయండి / +91 98480 14725',
+    subtitle: 'Call our team',
+    Icon: Phone,
+    tone: 'blue',
+  },
+  {
+    href: 'mailto:qfpcskakinada@gmail.com',
+    label: 'ఇమెయిల్ / qfpcskakinada@gmail.com',
+    subtitle: 'Email QFPCS',
+    Icon: Mail,
+    tone: 'default',
+    accent: 'blue',
+  },
+  {
+    href: 'https://maps.app.goo.gl/VsKDjMHwBikucyge7',
+    label: 'Google Maps లొకేషన్‌ను తెరవండి',
+    subtitle: 'Open our provided location in Google Maps',
+    Icon: MapPin,
+    external: true,
+    tone: 'default',
+    accent: 'brand',
+  },
+  {
+    href: 'https://www.instagram.com/qfpcskakinada/',
+    label: 'Instagram ఛానెల్ / @qfpcskakinada',
+    subtitle: 'Follow QFPCS on Instagram · instagram.com/qfpcskakinada',
+    Icon: InstagramIcon,
+    external: true,
+    tone: 'default',
+    accent: 'blue',
+  },
+  {
+    href: 'https://www.youtube.com/@QFPCS',
+    label: 'YouTube ఛానెల్ / @QFPCS',
+    subtitle: 'Watch & subscribe on YouTube · youtube.com/@QFPCS',
+    Icon: YoutubeIcon,
+    external: true,
+    tone: 'default',
+    accent: 'brand',
+  },
+]
+
 export function QfpcsPage() {
   return (
     <main className="info-page">
@@ -89,7 +190,7 @@ export function QfpcsPage() {
         </div>
         <div className="business-facts">
           <p><strong>16 years</strong><span>in business</span></p>
-          <p><strong>70+ clients</strong><span>happy clients</span></p>
+          <p><strong>70+</strong><span>happy clients</span></p>
           <p><strong>Experienced</strong><span>professionals</span></p>
           <p><strong>Eco-friendly</strong><span>solutions</span></p>
         </div>
@@ -111,24 +212,49 @@ export function QfpcsPage() {
       </section>
 
       <section className="info-card links-card" aria-labelledby="links-title">
-        <h2 id="links-title">మా లింక్లు / Our Links</h2>
-        <nav className="official-links" aria-label="Official contact links">
-          <a href={whatsappLink} target="_blank" rel="noreferrer">
-            <span>WhatsApp ద్వారా సంప్రదించండి</span><small>Enquire on WhatsApp</small>
-          </a>
-          <a href="tel:+919848014725">
-            <span>ఫోన్ చేయండి / +91 98480 14725</span><small>Call our team</small>
-          </a>
-          <a href="mailto:qfpcskakinada@gmail.com">
-            <span>ఇమెయిల్ / qfpcskakinada@gmail.com</span><small>Email QFPCS</small>
-          </a>
-          <a
-            href="https://maps.app.goo.gl/VsKDjMHwBikucyge7"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>Google Maps లొకేషన్‌ను తెరవండి</span><small>Open our provided location in Google Maps</small>
-          </a>
+        <div className="section-heading links-heading">
+          <div>
+            <p className="section-kicker">CONNECT WITH US</p>
+            <h2 id="links-title">మా లింక్లు <span aria-hidden="true">/</span> Our Links</h2>
+          </div>
+          <span className="service-count">{officialLinks.length} official links</span>
+        </div>
+        <nav className="official-links" aria-label="Official contact and social links">
+          {officialLinks.map(({ href, label, subtitle, Icon, external, tone, accent }) => {
+            const tileClass =
+              tone === 'brand'
+                ? 'link-tile link-tile--brand'
+                : tone === 'blue'
+                  ? 'link-tile link-tile--blue'
+                  : 'link-tile'
+            const iconClass =
+              tone === 'default' && accent === 'brand'
+                ? 'link-icon link-icon--brand'
+                : 'link-icon'
+
+            return (
+              <a
+                key={href}
+                className={tileClass}
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+              >
+                <span className={iconClass} aria-hidden="true">
+                  <Icon />
+                </span>
+                <span className="link-copy">
+                  <span className="link-title">{label}</span>
+                  <small className="link-subtitle">{subtitle}</small>
+                </span>
+                {external && (
+                  <span className="link-arrow" aria-hidden="true">
+                    <ArrowUpRight />
+                  </span>
+                )}
+              </a>
+            )
+          })}
         </nav>
         <div className="office-address">
           <strong>Office Address</strong>
